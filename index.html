@@ -5,7 +5,97 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#171412" />
-<meta name="description" content="World Video Chat — random video chat with strangers from around the world. Free, no sign-up. Adults 18+ only." />
+<meta name="description" content="World Video Chat — free random video chat. Talk to strangers and video call with people around the world. No sign-up. Adults 18+ only." />
+<meta name="keywords" content="world video chat, random video chat, video chat with strangers, talk to strangers, stranger chat, webcam chat, online video chat, free video chat" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://bhauk0243-ui.github.io/world-video-chat/" />
+<meta property="og:title" content="World Video Chat — Random Video Chat with Strangers (18+)" />
+<meta property="og:description" content="World Video Chat — free random video chat. Talk to strangers and video call with people around the world. No sign-up. Adults 18+ only." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://bhauk0243-ui.github.io/world-video-chat/" />
+<meta property="og:site_name" content="World Video Chat" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="World Video Chat — Random Video Chat with Strangers (18+)" />
+<meta name="twitter:description" content="World Video Chat — free random video chat. Talk to strangers and video call with people around the world. No sign-up. Adults 18+ only." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "World Video Chat",
+      "url": "https://bhauk0243-ui.github.io/world-video-chat/",
+      "description": "World Video Chat — free random video chat. Talk to strangers and video call with people around the world. No sign-up. Adults 18+ only."
+    },
+    {
+      "@type": "WebApplication",
+      "name": "World Video Chat",
+      "url": "https://bhauk0243-ui.github.io/world-video-chat/",
+      "description": "World Video Chat — free random video chat. Talk to strangers and video call with people around the world. No sign-up. Adults 18+ only.",
+      "applicationCategory": "CommunicationApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is it really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. There is no account, no subscription, and nothing to pay for. Open the page, confirm your age, and press Start."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who will I be paired with?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Whoever else is waiting at that moment, from anywhere in the world. If you pick Boys or Girls, we only pair you with people who match — and who are also happy to meet you. Everyone is the fastest option."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are calls recorded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not by us. Video and chat go directly between the two devices on the call, and we keep no copy. That said, the other person could always take a screenshot of their own screen — so never show or say anything you would not want saved."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is nobody connecting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two usual reasons. Either very few people are online right now — evenings are busier — or your network is blocking video calls, which some college and office Wi-Fi does. Try mobile data, and share the site with friends: more people online means faster matches for everyone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Someone behaved badly. What do I do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Press Report during the call and pick a reason. The call ends immediately and the report is saved with the details of that session. You never have to explain yourself to the other person — Next and Stop are always there too."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a camera?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It helps — this is a video chat, after all — but it is not compulsory. If your camera is blocked or missing, you can still join and use the text chat. Chrome on Android or a computer gives the smoothest calls."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23ff5c38'/%3E%3Crect x='11' y='20' width='27' height='24' rx='5' fill='%23fff'/%3E%3Cpath d='M38 29l15-8v22l-15-8z' fill='%23fff'/%3E%3C/svg%3E" />
 <title>World Video Chat — Random Video Chat with Strangers (18+)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,6 +126,8 @@
   button{cursor:pointer;min-height:44px}
   input:not([type=checkbox]):not([type=radio]){min-height:44px}
   [hidden]{display:none!important}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0}
   a{color:var(--link)}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
   ::selection{background:var(--accent);color:var(--accent-ink)}
@@ -128,9 +220,9 @@
     #gateScreen{padding:34px 0 8px}
     .gate-grid{grid-template-columns:1fr;gap:30px}
   }
-  .gate-copy h1{font-size:clamp(34px,5.2vw,52px);line-height:1.06;letter-spacing:-.02em;
+  .gate-copy h2.hero-heading{font-size:clamp(34px,5.2vw,52px);line-height:1.06;letter-spacing:-.02em;
     font-weight:800;margin:0 0 18px;max-width:13em}
-  .gate-copy h1 .hl{color:var(--accent)}
+  .gate-copy h2.hero-heading .hl{color:var(--accent)}
   .gate-copy p.lead{color:var(--muted);font-size:17px;line-height:1.65;margin:0 0 34px;max-width:34em}
   .rules h2{font-size:16px;font-weight:700;margin:0 0 6px}
   .rules ol{margin:0;padding:0;list-style:none;counter-reset:rule}
@@ -152,9 +244,9 @@
   @media(max-width:860px){#homeScreen{padding:30px 0 4px}}
   .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
   @media(max-width:860px){.home-grid{grid-template-columns:1fr;gap:30px}}
-  .home-copy h1{font-size:clamp(34px,4.6vw,50px);line-height:1.07;letter-spacing:-.02em;
+  .home-copy h2.hero-heading{font-size:clamp(34px,4.6vw,50px);line-height:1.07;letter-spacing:-.02em;
     font-weight:800;margin:0 0 16px;max-width:12em}
-  .home-copy h1 .hl{color:var(--accent)}
+  .home-copy h2.hero-heading .hl{color:var(--accent)}
   .home-copy p.lead{color:var(--muted);font-size:16.5px;line-height:1.65;margin:0 0 12px;max-width:32em}
   .home-meta{font-size:14px;color:var(--muted);margin:0 0 30px}
   .home-meta b{color:var(--text);font-weight:600}
@@ -349,12 +441,13 @@
 </header>
 
 <main>
+  <h1 class="sr-only">World Video Chat — Random Video Chat with Strangers</h1>
   <!-- ============ 1. AGE GATE ============ -->
   <section id="gateScreen" class="screen">
     <div class="gate-grid">
       <div class="gate-copy">
-        <h1><span data-i18n="gateTitleA">Video chat with strangers,</span> <span class="hl" data-i18n="gateTitleB">from anywhere.</span></h1>
-        <p class="lead" data-i18n="gateLead">World Video Chat pairs you with a random person for a live video call. No account, no profile, nothing to install. It is for adults only, so first we need your date of birth.</p>
+        <h2 class="hero-heading"><span data-i18n="gateTitleA">Video chat with strangers,</span> <span class="hl" data-i18n="gateTitleB">from anywhere.</span></h2>
+        <p class="lead" data-i18n="gateLead">World Video Chat is free random video chat for adults. Talk to strangers on a live video call — no account, no profile, nothing to install. First, we need your date of birth.</p>
         <div class="rules">
           <h2 data-i18n="rulesTitle">The rules, in short</h2>
           <ol>
@@ -389,7 +482,7 @@
   <section id="homeScreen" class="screen" hidden>
     <div class="home-grid">
       <div class="home-copy">
-        <h1><span data-i18n="homeTitleA">Say hello to</span> <span class="hl" data-i18n="homeTitleB">someone new.</span></h1>
+        <h2 class="hero-heading"><span data-i18n="homeTitleA">Say hello to</span> <span class="hl" data-i18n="homeTitleB">someone new.</span></h2>
         <p class="lead" data-i18n="homeLead">Press Start and we will pair you with a random person for a live video call. Good chat? Stay as long as you like. Not feeling it? Press Next and meet someone else.</p>
         <p class="home-meta"><b data-i18n="metaFree">Free</b> · <b data-i18n="metaNoSignup">No sign-up</b> · <b>18+</b></p>
         <div class="home-form">
@@ -519,7 +612,7 @@
 <div class="info" id="infoSections">
   <section id="how">
     <h2 data-i18n="howTitle">How it works</h2>
-    <p class="section-sub" data-i18n="howSub">No downloads and no account. If your browser has a camera, you are ready.</p>
+    <p class="section-sub" data-i18n="howSub">Video chat with people around the world, straight from your browser. No downloads and no account — if your browser has a camera, you are ready.</p>
     <div class="steps">
       <div class="step">
         <span class="num">01</span>
@@ -651,7 +744,7 @@ var I18N = {
 en:{
  tagline:"Meet people from around the world", waitingNow:"waiting now",
  adultsOnly:"Adults only", gateTitle:"This site is for adults (18+) only",
- gateLead:"World Video Chat pairs you with a random person for a live video call. No account, no profile, nothing to install. It is for adults only, so first we need your date of birth.",
+ gateLead:"World Video Chat is free random video chat for adults. Talk to strangers on a live video call — no account, no profile, nothing to install. First, we need your date of birth.",
  rulesTitle:"The rules, in short",
  rule1:"You must be 18 or older. If you are not, close this page.",
  rule2:"No nudity or sexual content. No illegal content of any kind.",
@@ -716,7 +809,7 @@ en:{
  metaFree:"Free",
  metaNoSignup:"No sign-up",
  howTitle:"How it works",
- howSub:"No downloads and no account. If your browser has a camera, you are ready.",
+ howSub:"Video chat with people around the world, straight from your browser. No downloads and no account — if your browser has a camera, you are ready.",
  step1Title:"Confirm you are 18+",
  step1Text:"Enter your date of birth once. It is checked on your device and never sent to us.",
  step2Title:"Set up your camera",
