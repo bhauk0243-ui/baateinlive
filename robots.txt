@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bhauk0243-ui.github.io/world-video-chat/sitemap.xml
+Sitemap: https://bhauk0243-ui.github.io/baateinlive/sitemap.xml
