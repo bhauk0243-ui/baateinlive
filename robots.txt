@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bhauk0243-ui.github.io/baateinlive/sitemap.xml
+Sitemap: https://baateinlive-app.vercel.app/sitemap.xml
