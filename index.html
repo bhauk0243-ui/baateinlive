@@ -4,295 +4,434 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="theme-color" content="#0b0e14" />
-<meta name="description" content="World Video Chat — meet people from around the world on random video chat. Adults 18+ only." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300bfa6'/%3E%3Cpath d='M14 24a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6z' fill='%23fff'/%3E%3Cpath d='M42 30l10-6v16l-10-6z' fill='%23fff'/%3E%3C/svg%3E" />
-<title>World Video Chat — Random Video Chat (18+)</title>
+<meta name="theme-color" content="#171412" />
+<meta name="description" content="World Video Chat — random video chat with strangers from around the world. Free, no sign-up. Adults 18+ only." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23ff5c38'/%3E%3Crect x='11' y='20' width='27' height='24' rx='5' fill='%23fff'/%3E%3Cpath d='M38 29l15-8v22l-15-8z' fill='%23fff'/%3E%3C/svg%3E" />
+<title>World Video Chat — Random Video Chat with Strangers (18+)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
   :root{
-    --bg:#0b0e14; --bg2:#101623; --surface:#161e2e; --surface2:#1d2740;
-    --line:#26324e; --text:#eef2f8; --muted:#94a3bb; --accent:#00bfa6;
-    --accent-ink:#04241e; --coral:#ff5a5f; --amber:#ffb020; --danger:#ff5a5f;
-    --radius:18px; --header-h:58px;
+    --bg:#171412; --bg2:#100e0c; --surface:#1e1a17; --surface2:#282220;
+    --line:#322b26; --line-soft:#28221e; --text:#f3ede7; --muted:#ada198;
+    --accent:#ff5c38; --accent-hover:#ff7050; --accent-ink:#211009;
+    --accent-soft:rgba(255,92,56,.13); --link:#ff9377;
+    --danger:#e5484d; --amber:#e8a33d; --green:#3fb968;
+    --radius:14px; --header-h:64px;
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   html,body{margin:0;padding:0}
   body{
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
-    background:radial-gradient(1100px 520px at 85% -10%,#123a3a 0%,transparent 55%),
-               radial-gradient(900px 480px at -10% 0%,#1a2340 0%,transparent 55%),var(--bg);
-    color:var(--text);-webkit-font-smoothing:antialiased;min-height:100dvh;
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",sans-serif;
+    background:var(--bg); color:var(--text); font-size:16px; line-height:1.55;
+    -webkit-font-smoothing:antialiased; min-height:100dvh;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
+  h1,h2,h3,.brand-name{font-family:"Bricolage Grotesque","Public Sans","Noto Sans Devanagari",sans-serif}
   button,input,select,textarea{font:inherit;color:inherit}
   button{cursor:pointer;min-height:44px}
   input:not([type=checkbox]):not([type=radio]){min-height:44px}
   [hidden]{display:none!important}
-  a{color:var(--accent)}
+  a{color:var(--link)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  ::selection{background:var(--accent);color:var(--accent-ink)}
 
   /* ---------- header ---------- */
   header{
-    height:var(--header-h);display:flex;align-items:center;gap:12px;
-    padding:0 16px;max-width:1180px;margin:0 auto;width:100%;
+    position:sticky;top:0;z-index:60;background:var(--bg);
+    border-bottom:1px solid var(--line-soft);
   }
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em;flex:1;min-width:0}
-  .brand .logo{width:34px;height:34px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
-  .brand .logo svg{width:21px;height:21px;fill:#fff}
-  .brand small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.02em}
-  .online-pill{display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);
-    border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
-  .online-pill .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
-  .lang-toggle{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
-  .lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13px;
-    padding:5px 13px;border-radius:999px;min-height:36px}
-  .lang-toggle button.active{background:var(--accent);color:var(--accent-ink)}
-  @media(max-width:560px){ .online-pill span.lbl{display:none} .brand small{display:none} }
+  .header-in{
+    height:var(--header-h);display:flex;align-items:center;gap:22px;
+    padding:0 20px;max-width:1160px;margin:0 auto;width:100%;
+  }
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text);flex:none}
+  .brand .logo{width:36px;height:36px;border-radius:9px;background:var(--accent);
+    display:flex;align-items:center;justify-content:center;flex:none}
+  .brand .logo svg{width:23px;height:23px;fill:#fff}
+  .brand-name{font-weight:800;font-size:19px;letter-spacing:-.01em;line-height:1.1;white-space:nowrap}
+  .brand-name .age{color:var(--accent);font-size:13px;font-weight:800;vertical-align:super;margin-left:3px}
+  nav.main-nav{display:flex;gap:4px;margin-left:8px}
+  nav.main-nav a,nav.main-nav button{
+    color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:600;
+    padding:8px 11px;border-radius:8px;background:none;border:0;min-height:40px;
+    display:inline-flex;align-items:center;
+  }
+  nav.main-nav a:hover,nav.main-nav button:hover{color:var(--text);background:var(--surface)}
+  .header-right{margin-left:auto;display:flex;align-items:center;gap:12px;flex:none}
+  .online-pill{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;
+    color:var(--muted);white-space:nowrap}
+  .online-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+  .online-pill b{color:var(--text);font-weight:700}
+  .lang-toggle{display:flex;border:1px solid var(--line);border-radius:9px;padding:2px;background:var(--surface)}
+  .lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;
+    padding:5px 12px;border-radius:7px;min-height:34px}
+  .lang-toggle button:hover{color:var(--text)}
+  .lang-toggle button.active{background:var(--surface2);color:var(--text)}
+  @media(max-width:860px){ nav.main-nav{display:none} }
+  @media(max-width:560px){
+    .online-pill span.lbl{display:none}
+    .brand-name{font-size:17px}
+    .header-in{gap:12px;padding:0 14px}
+  }
 
-  main{max-width:1180px;margin:0 auto;padding:8px 16px 28px;width:100%}
-  .screen{animation:fade .25s ease}
-  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-  @media(prefers-reduced-motion:reduce){.screen{animation:none}.spinner{animation-duration:2.4s}}
+  main{max-width:1160px;margin:0 auto;padding:0 20px;width:100%}
+  @media(max-width:560px){ main{padding:0 14px} }
+  .screen{animation:fade .22s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @media(prefers-reduced-motion:reduce){
+    .screen{animation:none}.spinner{animation-duration:2.4s}html{scroll-behavior:auto}
+  }
 
   /* ---------- shared ---------- */
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-  .btn{border:0;border-radius:14px;font-weight:800;font-size:15.5px;padding:13px 22px;
-    display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:filter .15s,transform .1s}
-  .btn:active{transform:scale(.98)}
-  .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .card{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);
+    padding:26px;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+  .btn{border:1px solid transparent;border-radius:10px;font-weight:700;font-size:15.5px;
+    padding:13px 22px;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    transition:background .15s,border-color .15s,transform .08s;text-decoration:none}
+  .btn:active{transform:translateY(1px)}
+  .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;
+    stroke-linecap:round;stroke-linejoin:round;flex:none}
   .btn-accent{background:var(--accent);color:var(--accent-ink)}
-  .btn-accent:hover{filter:brightness(1.08)}
+  .btn-accent:hover{background:var(--accent-hover)}
   .btn-accent:disabled{opacity:.45;cursor:not-allowed}
-  .btn-ghost{background:var(--surface2);color:var(--text);border:1px solid var(--line)}
-  .btn-danger{background:var(--coral);color:#fff}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+  .btn-ghost:hover{background:var(--surface2)}
+  .btn-danger{background:var(--danger);color:#fff}
+  .btn-danger:hover{background:#ef5a5f}
   .btn-block{width:100%}
-  .field{margin-bottom:16px}
-  .field label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:7px}
+  .field{margin-bottom:18px}
+  .field>label{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin-bottom:8px}
   .field input[type=text],.field input[type=date]{
-    width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:13px;
-    background:var(--bg2);outline:none;font-size:16px;color-scheme:dark}
+    width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;
+    background:var(--bg2);outline:none;font-size:16px;color-scheme:dark;transition:border-color .15s}
   .field input:focus{border-color:var(--accent)}
   .seg{display:flex;gap:8px}
-  .seg button{flex:1;border:1.5px solid var(--line);background:var(--bg2);color:var(--muted);
-    border-radius:13px;font-weight:700;font-size:14.5px;padding:11px 6px}
-  .seg button.active{border-color:var(--accent);color:var(--text);background:rgba(0,191,166,.13)}
-  .err{color:var(--danger);font-weight:700;font-size:14px;line-height:1.5}
+  .seg button{flex:1;border:1px solid var(--line);background:var(--bg2);color:var(--muted);
+    border-radius:10px;font-weight:600;font-size:14.5px;padding:11px 6px;transition:border-color .15s,color .15s,background .15s}
+  .seg button:hover{color:var(--text);border-color:#453b34}
+  .seg button.active{border-color:var(--accent);color:var(--text);background:var(--accent-soft)}
+  .err{color:#ff8a8e;font-weight:600;font-size:14px;line-height:1.5}
   .muted{color:var(--muted)}
-  .spinner{width:52px;height:52px;border-radius:50%;border:5px solid var(--line);
+  .spinner{width:46px;height:46px;border-radius:50%;border:4px solid var(--line);
     border-top-color:var(--accent);animation:spin .8s linear infinite;margin:0 auto}
   @keyframes spin{to{transform:rotate(360deg)}}
 
   /* ---------- age gate ---------- */
-  #gateScreen{display:flex;justify-content:center;padding-top:4dvh}
-  .gate-card{width:100%;max-width:520px}
-  .age-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,90,95,.14);color:#ff8a8e;
-    border:1px solid rgba(255,90,95,.4);font-weight:800;font-size:13px;border-radius:999px;padding:6px 14px;margin-bottom:14px}
-  .gate-card h1{font-size:27px;margin:0 0 8px;letter-spacing:-.02em;line-height:1.2}
-  .gate-card p.lead{color:var(--muted);line-height:1.6;margin:0 0 18px;font-size:15px}
-  .rules{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:18px}
-  .rules h2{font-size:14px;margin:0 0 10px}
-  .rules ul{margin:0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.65}
-  .rules li::marker{color:var(--accent)}
-  .agree{display:flex;gap:11px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);
-    border-radius:14px;padding:14px 16px;margin-bottom:16px;cursor:pointer;font-size:14.5px;line-height:1.55}
-  .agree input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--accent)}
+  #gateScreen{padding:56px 0 20px}
+  .gate-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+  @media(max-width:860px){
+    #gateScreen{padding:34px 0 8px}
+    .gate-grid{grid-template-columns:1fr;gap:30px}
+  }
+  .gate-copy h1{font-size:clamp(34px,5.2vw,52px);line-height:1.06;letter-spacing:-.02em;
+    font-weight:800;margin:0 0 18px;max-width:13em}
+  .gate-copy h1 .hl{color:var(--accent)}
+  .gate-copy p.lead{color:var(--muted);font-size:17px;line-height:1.65;margin:0 0 34px;max-width:34em}
+  .rules h2{font-size:16px;font-weight:700;margin:0 0 6px}
+  .rules ol{margin:0;padding:0;list-style:none;counter-reset:rule}
+  .rules li{counter-increment:rule;display:flex;gap:14px;padding:11px 0;
+    border-bottom:1px solid var(--line-soft);color:var(--muted);font-size:15px;line-height:1.55}
+  .rules li:last-child{border-bottom:0}
+  .rules li::before{content:counter(rule);font-family:"Bricolage Grotesque",sans-serif;
+    font-weight:800;color:var(--accent);font-size:15px;flex:none;width:18px;padding-top:1px}
+  .gate-card{margin-top:6px}
+  .gate-card h2{font-size:20px;font-weight:700;margin:0 0 4px}
+  .gate-card p.sub{color:var(--muted);font-size:14.5px;margin:0 0 22px;line-height:1.55}
+  .agree{display:flex;gap:11px;align-items:flex-start;cursor:pointer;
+    font-size:14.5px;line-height:1.55;margin-bottom:18px;color:var(--text)}
+  .agree input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--accent);cursor:pointer}
+  .gate-note{font-size:13px;color:var(--muted);line-height:1.6;margin:14px 0 0;text-align:center}
 
   /* ---------- home ---------- */
-  .home-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
-  @media(max-width:840px){.home-grid{grid-template-columns:1fr}}
-  .preview-wrap{position:relative;border-radius:var(--radius);overflow:hidden;background:#000;
-    border:1px solid var(--line);aspect-ratio:4/3}
-  @media(max-width:840px){.preview-wrap{aspect-ratio:4/3}}
-  .preview-wrap video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
-  .preview-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:10px;text-align:center;padding:24px;background:var(--bg2)}
-  .preview-empty svg{width:46px;height:46px;fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-  .preview-empty p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6;max-width:380px}
-  .preview-tag{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.62);color:#fff;
-    font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 12px}
-  .home-card h1{font-size:24px;margin:0 0 6px;letter-spacing:-.02em;line-height:1.25}
-  .home-card p.lead{color:var(--muted);margin:0 0 20px;line-height:1.6;font-size:14.5px}
-  .start-btn{font-size:18px;padding:16px;border-radius:16px}
-  .home-note{font-size:13px;color:var(--muted);line-height:1.6;margin:14px 0 0;text-align:center}
+  #homeScreen{padding:48px 0 10px}
+  @media(max-width:860px){#homeScreen{padding:30px 0 4px}}
+  .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  @media(max-width:860px){.home-grid{grid-template-columns:1fr;gap:30px}}
+  .home-copy h1{font-size:clamp(34px,4.6vw,50px);line-height:1.07;letter-spacing:-.02em;
+    font-weight:800;margin:0 0 16px;max-width:12em}
+  .home-copy h1 .hl{color:var(--accent)}
+  .home-copy p.lead{color:var(--muted);font-size:16.5px;line-height:1.65;margin:0 0 12px;max-width:32em}
+  .home-meta{font-size:14px;color:var(--muted);margin:0 0 30px}
+  .home-meta b{color:var(--text);font-weight:600}
+  .home-form{max-width:460px}
+  .start-btn{font-size:17px;padding:16px;border-radius:11px}
+  .home-note{font-size:13.5px;color:var(--muted);line-height:1.6;margin:14px 0 0}
   .reset-link{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;
-    padding:8px;min-height:36px;display:block;margin:6px auto 0}
-  .cam-warn{background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.45);color:#ffd27a;
-    border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6;margin-bottom:16px}
+    text-underline-offset:3px;padding:8px 2px;min-height:36px;margin-top:2px}
+  .reset-link:hover{color:var(--text)}
+  .cam-warn{background:rgba(232,163,61,.1);border:1px solid rgba(232,163,61,.4);color:#f0c07a;
+    border-radius:10px;padding:13px 15px;font-size:14px;line-height:1.6;margin-bottom:18px}
+  .preview-col{margin-top:44px}
+  @media(max-width:860px){.preview-col{margin-top:0;order:-1}}
+  .preview-wrap{position:relative;border-radius:var(--radius);overflow:hidden;background:#000;
+    border:1px solid var(--line);aspect-ratio:4/3;box-shadow:0 12px 34px rgba(0,0,0,.4)}
+  .preview-wrap video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
+  .preview-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:12px;text-align:center;padding:26px;background:var(--surface)}
+  .preview-empty svg{width:42px;height:42px;fill:none;stroke:var(--muted);stroke-width:1.5;
+    stroke-linecap:round;stroke-linejoin:round}
+  .preview-empty p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6;max-width:380px}
+  .preview-tag{position:absolute;left:12px;bottom:12px;background:rgba(10,8,7,.72);color:#fff;
+    font-size:12.5px;font-weight:600;border-radius:7px;padding:5px 11px}
+  .preview-caption{font-size:13.5px;color:var(--muted);line-height:1.65;margin:14px 2px 0;max-width:34em}
+
+  /* ---------- info sections ---------- */
+  .info{max-width:1160px;margin:0 auto;padding:0 20px;width:100%}
+  @media(max-width:560px){.info{padding:0 14px}}
+  .info section{padding:52px 0 8px}
+  .info h2{font-size:27px;font-weight:800;letter-spacing:-.015em;margin:0 0 8px}
+  .info .section-sub{color:var(--muted);margin:0 0 30px;font-size:15.5px;max-width:38em;line-height:1.65}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+  @media(max-width:760px){.steps{grid-template-columns:1fr;gap:24px}}
+  .step{border-top:2px solid var(--line);padding-top:18px}
+  .step .num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:15px;
+    color:var(--accent);display:block;margin-bottom:10px}
+  .step h3{font-size:17.5px;font-weight:700;margin:0 0 7px}
+  .step p{color:var(--muted);font-size:14.5px;line-height:1.65;margin:0}
+  .faq{max-width:780px}
+  .faq details{border-bottom:1px solid var(--line-soft)}
+  .faq details:first-of-type{border-top:1px solid var(--line-soft)}
+  .faq summary{cursor:pointer;font-weight:600;font-size:15.5px;padding:17px 28px 17px 2px;
+    position:relative;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);
+    font-size:20px;font-weight:400;color:var(--muted)}
+  .faq details[open] summary::after{content:"–"}
+  .faq summary:hover{color:var(--link)}
+  .faq details p{color:var(--muted);font-size:14.5px;line-height:1.7;margin:0;padding:0 28px 18px 2px}
 
   /* ---------- searching ---------- */
-  #searchScreen{display:flex;justify-content:center;padding-top:3dvh}
+  #searchScreen{display:flex;justify-content:center;padding:44px 0 16px}
   .search-card{width:100%;max-width:520px;text-align:center}
-  .search-preview{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/10;margin-bottom:22px;border:1px solid var(--line)}
-  .search-preview video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block;opacity:.85}
-  .search-card h2{margin:18px 0 6px;font-size:22px}
-  .search-card p{color:var(--muted);line-height:1.6;margin:0 0 20px;font-size:14.5px}
+  .search-preview{position:relative;border-radius:11px;overflow:hidden;background:#000;
+    aspect-ratio:16/10;margin-bottom:26px;border:1px solid var(--line)}
+  .search-preview video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);
+    display:block;opacity:.9}
+  .search-card h2{margin:20px 0 7px;font-size:23px;font-weight:700}
+  .search-card p{color:var(--muted);line-height:1.65;margin:0 0 22px;font-size:14.5px}
   .search-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 
   /* ---------- call ---------- */
-  .call-wrap{display:flex;flex-direction:column;height:calc(100dvh - var(--header-h) - 36px);min-height:480px}
-  .call-main{display:grid;grid-template-columns:1fr 340px;gap:16px;flex:1;min-height:0}
-  @media(max-width:840px){
-    .call-main{grid-template-columns:1fr;grid-template-rows:minmax(240px,46dvh) 1fr}
-    .call-wrap{height:calc(100dvh - var(--header-h) - 20px)}
+  #callScreen{padding:18px 0 6px}
+  .call-wrap{display:flex;flex-direction:column;height:calc(100dvh - var(--header-h) - 52px);min-height:480px}
+  .call-main{display:grid;grid-template-columns:1fr 330px;gap:14px;flex:1;min-height:0}
+  @media(max-width:860px){
+    .call-main{grid-template-columns:1fr;grid-template-rows:minmax(230px,44dvh) 1fr}
+    .call-wrap{height:calc(100dvh - var(--header-h) - 34px)}
   }
-  .stage{position:relative;background:#000;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:0}
+  .stage{position:relative;background:#000;border-radius:var(--radius);overflow:hidden;
+    border:1px solid var(--line);min-height:0}
   .stage video.remote{width:100%;height:100%;object-fit:cover;display:block}
-  .pip{position:absolute;right:12px;bottom:12px;width:118px;aspect-ratio:3/4;border-radius:14px;overflow:hidden;
-    border:2px solid rgba(255,255,255,.35);background:#111;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-  @media(min-width:841px){.pip{width:150px;aspect-ratio:4/3}}
+  .pip{position:absolute;right:12px;bottom:12px;width:112px;aspect-ratio:3/4;border-radius:10px;
+    overflow:hidden;border:1px solid rgba(255,255,255,.35);background:#111;
+    box-shadow:0 8px 22px rgba(0,0,0,.5)}
+  @media(min-width:861px){.pip{width:148px;aspect-ratio:4/3}}
   .pip video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
   .pip .pip-off{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    color:var(--muted);font-size:12px;font-weight:700;background:var(--bg2);text-align:center;padding:6px}
+    color:var(--muted);font-size:12px;font-weight:600;background:var(--surface);
+    text-align:center;padding:6px}
   .stage-tag{position:absolute;left:12px;top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  .chip{background:rgba(0,0,0,.62);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:6px 13px;
-    display:inline-flex;align-items:center;gap:7px}
-  .chip .dot{width:8px;height:8px;border-radius:50%;background:#22c55e}
-  .stage-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:14px;text-align:center;padding:26px;background:rgba(5,8,14,.82)}
-  .stage-overlay h2{margin:0;font-size:22px}
-  .stage-overlay p{margin:0;color:var(--muted);line-height:1.6;max-width:400px;font-size:14.5px}
+  .chip{background:rgba(10,8,7,.72);color:#fff;font-size:13px;font-weight:600;border-radius:7px;
+    padding:6px 12px;display:inline-flex;align-items:center;gap:7px}
+  .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+  .stage-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:14px;text-align:center;padding:26px;background:rgba(14,11,10,.88)}
+  .stage-overlay h2{margin:0;font-size:22px;font-weight:700}
+  .stage-overlay p{margin:0;color:var(--muted);line-height:1.65;max-width:400px;font-size:14.5px}
   .overlay-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 
-  .chat-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  .chat-panel{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);
     display:flex;flex-direction:column;min-height:0;overflow:hidden}
-  .chat-head{padding:13px 16px;border-bottom:1px solid var(--line);font-weight:800;font-size:14.5px;
-    display:flex;align-items:center;gap:8px}
-  .chat-head .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;flex:none}
+  .chat-head{padding:13px 16px;border-bottom:1px solid var(--line-soft);font-weight:700;
+    font-size:14.5px;display:flex;align-items:center;gap:9px}
+  .chat-head .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
   .msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;min-height:0}
-  .msg{max-width:85%;padding:9px 13px;border-radius:16px;font-size:14.5px;line-height:1.5;
+  .msg{max-width:85%;padding:9px 13px;border-radius:13px;font-size:14.5px;line-height:1.5;
     word-break:break-word;white-space:pre-wrap}
-  .msg.me{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:5px;font-weight:600}
-  .msg.them{align-self:flex-start;background:var(--surface2);border-bottom-left-radius:5px}
-  .msg.sys{align-self:center;background:transparent;color:var(--muted);font-size:12.5px;text-align:center;max-width:95%}
-  .chat-form{display:flex;gap:8px;padding:11px;border-top:1px solid var(--line)}
-  .chat-form input{flex:1;padding:11px 14px;border:1.5px solid var(--line);border-radius:999px;
+  .msg.me{align-self:flex-end;background:var(--accent);color:var(--accent-ink);
+    border-bottom-right-radius:4px;font-weight:500}
+  .msg.them{align-self:flex-start;background:var(--surface2);border-bottom-left-radius:4px}
+  .msg.sys{align-self:center;background:transparent;color:var(--muted);font-size:12.5px;
+    text-align:center;max-width:95%}
+  .chat-form{display:flex;gap:8px;padding:11px;border-top:1px solid var(--line-soft)}
+  .chat-form input{flex:1;padding:11px 14px;border:1px solid var(--line);border-radius:10px;
     background:var(--bg2);outline:none;font-size:15px;min-width:0}
   .chat-form input:focus{border-color:var(--accent)}
-  .chat-form button{border:0;background:var(--accent);color:var(--accent-ink);border-radius:50%;
-    width:46px;height:46px;flex:none;display:flex;align-items:center;justify-content:center}
-  .chat-form button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .chat-form button{border:0;background:var(--accent);color:var(--accent-ink);border-radius:10px;
+    width:47px;height:47px;flex:none;display:flex;align-items:center;justify-content:center}
+  .chat-form button:hover{background:var(--accent-hover)}
+  .chat-form button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;
+    stroke-linecap:round;stroke-linejoin:round}
 
-  .call-controls{display:flex;gap:10px;justify-content:center;align-items:center;padding:14px 0 4px;flex-wrap:wrap}
-  .ctl{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;
-    font-weight:800;font-size:14.5px;padding:12px 20px;display:inline-flex;align-items:center;gap:8px}
-  .ctl svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-  .ctl.next{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding:13px 30px;font-size:16px}
-  .ctl.stop{background:var(--coral);color:#fff;border-color:var(--coral)}
-  .ctl.off{background:rgba(255,90,95,.16);color:#ff8a8e;border-color:rgba(255,90,95,.45)}
-  .ctl.report{color:#ffb020}
-  @media(max-width:560px){.ctl{padding:11px 14px;font-size:13.5px}.ctl.next{padding:12px 24px}}
+  .call-controls{display:flex;gap:9px;justify-content:center;align-items:center;
+    padding:14px 0 4px;flex-wrap:wrap}
+  .ctl{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;
+    font-weight:600;font-size:14.5px;padding:12px 18px;display:inline-flex;align-items:center;gap:8px;
+    transition:background .15s,border-color .15s}
+  .ctl:hover{background:var(--surface2)}
+  .ctl svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round}
+  .ctl.next{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);
+    padding:13px 32px;font-size:16px;font-weight:700}
+  .ctl.next:hover{background:var(--accent-hover)}
+  .ctl.stop{color:#ff8a8e;border-color:rgba(229,72,77,.5)}
+  .ctl.stop:hover{background:rgba(229,72,77,.12)}
+  .ctl.off{background:rgba(229,72,77,.13);color:#ff8a8e;border-color:rgba(229,72,77,.45)}
+  .ctl.report{color:var(--amber)}
+  @media(max-width:560px){.ctl{padding:11px 13px;font-size:13.5px}.ctl.next{padding:12px 24px}}
 
   /* ---------- modal + toast ---------- */
-  .modal-back{position:fixed;inset:0;background:rgba(3,5,10,.72);z-index:90;display:flex;
+  .modal-back{position:fixed;inset:0;background:rgba(8,6,5,.74);z-index:90;display:flex;
     align-items:center;justify-content:center;padding:18px}
-  .modal{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);
-    border-radius:20px;padding:24px}
-  .modal h2{margin:0 0 6px;font-size:20px}
-  .modal p{color:var(--muted);line-height:1.6;font-size:14.5px;margin:0 0 16px}
-  .reason{display:flex;gap:11px;align-items:center;border:1.5px solid var(--line);background:var(--bg2);
-    border-radius:13px;padding:13px 15px;margin-bottom:9px;cursor:pointer;font-weight:600;font-size:14.5px}
-  .reason input{width:20px;height:20px;accent-color:var(--coral);flex:none}
-  .modal-actions{display:flex;gap:10px;margin-top:16px}
+  .modal{width:100%;max-width:430px;background:var(--surface);border:1px solid var(--line);
+    border-radius:16px;padding:26px;max-height:86dvh;overflow-y:auto}
+  .modal h2{margin:0 0 6px;font-size:20px;font-weight:700}
+  .modal p{color:var(--muted);line-height:1.65;font-size:14.5px;margin:0 0 16px}
+  .modal .info-body{white-space:pre-line}
+  .reason{display:flex;gap:11px;align-items:center;border:1px solid var(--line);background:var(--bg2);
+    border-radius:10px;padding:13px 15px;margin-bottom:9px;cursor:pointer;font-weight:500;font-size:14.5px}
+  .reason:hover{border-color:#453b34}
+  .reason input{width:19px;height:19px;accent-color:var(--danger);flex:none}
+  .modal-actions{display:flex;gap:10px;margin-top:18px}
   .modal-actions .btn{flex:1}
   #toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    transform:translateX(-50%) translateY(16px);background:var(--text);color:#0b0e14;font-weight:700;
-    font-size:14px;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;
-    z-index:120;max-width:min(92vw,520px);text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+    transform:translateX(-50%) translateY(14px);background:var(--text);color:#1c1714;font-weight:600;
+    font-size:14px;padding:11px 20px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;
+    z-index:120;max-width:min(92vw,520px);text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.45)}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  footer{max-width:1180px;margin:0 auto;padding:6px 16px 26px;color:var(--muted);font-size:12.5px;
-    line-height:1.7;text-align:center}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line-soft);margin-top:64px}
+  .footer-in{max-width:1160px;margin:0 auto;padding:44px 20px 30px;width:100%;
+    display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px}
+  @media(max-width:820px){.footer-in{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.footer-in{padding:36px 14px 26px;gap:28px}}
+  .footer-brand p{color:var(--muted);font-size:14px;line-height:1.65;margin:14px 0 0;max-width:30em}
+  footer h3{font-size:14px;font-weight:700;margin:4px 0 14px}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer li{margin-bottom:9px}
+  footer li a,footer li button{color:var(--muted);text-decoration:none;font-size:14px;
+    background:none;border:0;padding:2px 0;min-height:0;text-align:left}
+  footer li a:hover,footer li button:hover{color:var(--text)}
+  .footer-bottom{border-top:1px solid var(--line-soft)}
+  .footer-bottom-in{max-width:1160px;margin:0 auto;padding:18px 20px;width:100%;
+    display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;
+    color:var(--muted);font-size:13px;line-height:1.6}
+  @media(max-width:560px){.footer-bottom-in{padding:16px 14px}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">
-    <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M10 22a7 7 0 0 1 7-7h18a7 7 0 0 1 7 7v20a7 7 0 0 1-7 7H17a7 7 0 0 1-7-7z"/><path d="M42 30l12-7v18l-12-7z"/></svg></span>
-    <span>World Video Chat<small data-i18n="tagline">Meet people from around the world</small></span>
-  </div>
-  <div class="online-pill" id="onlinePill" hidden><span class="dot"></span><span id="onlineCount">0</span><span class="lbl" data-i18n="waitingNow">waiting now</span></div>
-  <div class="lang-toggle" role="group" aria-label="Language">
-    <button id="langEn" type="button">EN</button>
-    <button id="langHi" type="button">हिंदी</button>
+  <div class="header-in">
+    <a class="brand" href="#" id="brandLink" aria-label="World Video Chat — home">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="6" y="16" width="30" height="32" rx="6"/><path d="M36 27l20-11v32L36 37z"/></svg></span>
+      <span class="brand-name">World Video Chat<span class="age">18+</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#how" data-i18n="navHow">How it works</a>
+      <button type="button" data-info="safety" data-i18n="navSafety">Safety</button>
+      <a href="#faq" data-i18n="navFaq">FAQ</a>
+    </nav>
+    <div class="header-right">
+      <div class="online-pill" id="onlinePill" hidden><span class="dot"></span><b id="onlineCount">0</b><span class="lbl" data-i18n="waitingNow">waiting now</span></div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="langEn" type="button">EN</button>
+        <button id="langHi" type="button">हिंदी</button>
+      </div>
+    </div>
   </div>
 </header>
 
 <main>
   <!-- ============ 1. AGE GATE ============ -->
   <section id="gateScreen" class="screen">
-    <div class="card gate-card">
-      <span class="age-badge">18+ <span data-i18n="adultsOnly">Adults only</span></span>
-      <h1 data-i18n="gateTitle">This site is for adults (18+) only</h1>
-      <p class="lead" data-i18n="gateLead">World Video Chat connects you on live video with random people from around the world. Enter your date of birth to continue.</p>
-      <div class="rules">
-        <h2 data-i18n="rulesTitle">Rules — please read</h2>
-        <ul>
-          <li data-i18n="rule1">You must be 18 years or older to use this site.</li>
-          <li data-i18n="rule2">No nudity, sexual content, or illegal content of any kind.</li>
-          <li data-i18n="rule3">No harassment, hate speech, threats, or abuse.</li>
-          <li data-i18n="rule4">Do not record, screenshot, or share anyone without their permission.</li>
-          <li data-i18n="rule5">Never share personal details (address, phone, passwords, money) with strangers.</li>
-          <li data-i18n="rule6">If someone breaks the rules, tap Report — the call ends immediately.</li>
-        </ul>
+    <div class="gate-grid">
+      <div class="gate-copy">
+        <h1><span data-i18n="gateTitleA">Video chat with strangers,</span> <span class="hl" data-i18n="gateTitleB">from anywhere.</span></h1>
+        <p class="lead" data-i18n="gateLead">World Video Chat pairs you with a random person for a live video call. No account, no profile, nothing to install. It is for adults only, so first we need your date of birth.</p>
+        <div class="rules">
+          <h2 data-i18n="rulesTitle">The rules, in short</h2>
+          <ol>
+            <li data-i18n="rule1">You must be 18 or older. If you are not, close this page.</li>
+            <li data-i18n="rule2">No nudity or sexual content. No illegal content of any kind.</li>
+            <li data-i18n="rule3">No harassment, hate speech, threats, or abuse.</li>
+            <li data-i18n="rule4">Do not record or screenshot anyone without their permission.</li>
+            <li data-i18n="rule5">Keep your personal details to yourself — address, phone number, passwords, money.</li>
+            <li data-i18n="rule6">See someone breaking the rules? Hit Report. The call ends on the spot.</li>
+          </ol>
+        </div>
       </div>
-      <div class="field">
-        <label for="dobInput" data-i18n="dobLabel">Your date of birth</label>
-        <input type="date" id="dobInput" autocomplete="bday" />
+      <div class="card gate-card">
+        <h2 data-i18n="gateCardTitle">Confirm your age</h2>
+        <p class="sub" data-i18n="gateCardSub">This takes five seconds and you will only be asked once on this device.</p>
+        <div class="field">
+          <label for="dobInput" data-i18n="dobLabel">Your date of birth</label>
+          <input type="date" id="dobInput" autocomplete="bday" />
+        </div>
+        <label class="agree">
+          <input type="checkbox" id="agreeCheck" />
+          <span data-i18n="agreeText">I am 18 or older, and I agree to follow the rules on this page.</span>
+        </label>
+        <p class="err" id="gateErr" role="alert"></p>
+        <button class="btn btn-accent btn-block" id="gateBtn" type="button" data-i18n="enterBtn">I am 18+ — let me in</button>
+        <p class="gate-note" data-i18n="gateNote">Your date of birth is checked on this device only. It is not sent anywhere or stored.</p>
       </div>
-      <label class="agree">
-        <input type="checkbox" id="agreeCheck" />
-        <span data-i18n="agreeText">I am 18 years or older and I agree to follow the rules above.</span>
-      </label>
-      <p class="err" id="gateErr" role="alert"></p>
-      <button class="btn btn-accent btn-block" id="gateBtn" type="button" data-i18n="enterBtn">I am 18+ — Enter</button>
     </div>
   </section>
 
   <!-- ============ 2. HOME ============ -->
   <section id="homeScreen" class="screen" hidden>
     <div class="home-grid">
-      <div>
+      <div class="home-copy">
+        <h1><span data-i18n="homeTitleA">Say hello to</span> <span class="hl" data-i18n="homeTitleB">someone new.</span></h1>
+        <p class="lead" data-i18n="homeLead">Press Start and we will pair you with a random person for a live video call. Good chat? Stay as long as you like. Not feeling it? Press Next and meet someone else.</p>
+        <p class="home-meta"><b data-i18n="metaFree">Free</b> · <b data-i18n="metaNoSignup">No sign-up</b> · <b>18+</b></p>
+        <div class="home-form">
+          <div class="cam-warn" id="camWarn" hidden></div>
+          <div class="field">
+            <label for="nameInput" data-i18n="nameLabel">Your name (optional)</label>
+            <input type="text" id="nameInput" maxlength="24" data-i18n-ph="namePh" placeholder="e.g. Rahul" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label data-i18n="iAmLabel">I am a</label>
+            <div class="seg" id="genderSeg">
+              <button type="button" data-gender="boy" data-i18n="boy">Boy</button>
+              <button type="button" data-gender="girl" data-i18n="girl">Girl</button>
+            </div>
+          </div>
+          <div class="field">
+            <label data-i18n="meetLabel">Show me</label>
+            <div class="seg" id="wantSeg">
+              <button type="button" data-want="everyone" data-i18n="everyone">Everyone</button>
+              <button type="button" data-want="boys" data-i18n="boys">Boys</button>
+              <button type="button" data-want="girls" data-i18n="girls">Girls</button>
+            </div>
+          </div>
+          <button class="btn btn-accent btn-block start-btn" id="startBtn" type="button">
+            <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7" fill="currentColor" stroke="none"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            <span data-i18n="startBtn">Start chatting</span>
+          </button>
+          <p class="home-note" id="homeOnlineNote"></p>
+          <button class="reset-link" id="resetAgeBtn" type="button" data-i18n="resetAge">Not you? Reset age confirmation</button>
+        </div>
+      </div>
+      <div class="preview-col">
         <div class="preview-wrap">
           <video id="homeVideo" autoplay playsinline muted></video>
           <div class="preview-empty" id="previewEmpty">
             <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-            <p id="previewEmptyText" data-i18n="camAsk">Allow camera and microphone so people can see and hear you.</p>
+            <p id="previewEmptyText" data-i18n="camAsk">Your camera preview will show here. Allow camera and microphone so the other person can see and hear you.</p>
             <button class="btn btn-accent" id="camBtn" type="button" data-i18n="camAllow">Allow camera &amp; mic</button>
           </div>
           <span class="preview-tag" id="previewTag" hidden data-i18n="youTag">You</span>
         </div>
-        <p class="home-note" data-i18n="privacyNote">Your video goes directly to the other person (peer-to-peer). Nothing is recorded or stored.</p>
-      </div>
-      <div class="card home-card">
-        <h1 data-i18n="homeTitle">Talk to someone new, anywhere in the world</h1>
-        <p class="lead" data-i18n="homeLead">Tap Start and we will connect you with a random person on live video. Don't like the chat? Tap Next.</p>
-        <div class="cam-warn" id="camWarn" hidden></div>
-        <div class="field">
-          <label for="nameInput" data-i18n="nameLabel">Your name (optional)</label>
-          <input type="text" id="nameInput" maxlength="24" data-i18n-ph="namePh" placeholder="e.g. Rahul" autocomplete="off" />
-        </div>
-        <div class="field">
-          <label data-i18n="iAmLabel">I am</label>
-          <div class="seg" id="genderSeg">
-            <button type="button" data-gender="boy" data-i18n="boy">Boy</button>
-            <button type="button" data-gender="girl" data-i18n="girl">Girl</button>
-          </div>
-        </div>
-        <div class="field">
-          <label data-i18n="meetLabel">I want to meet</label>
-          <div class="seg" id="wantSeg">
-            <button type="button" data-want="everyone" data-i18n="everyone">Everyone</button>
-            <button type="button" data-want="boys" data-i18n="boys">Boys</button>
-            <button type="button" data-want="girls" data-i18n="girls">Girls</button>
-          </div>
-        </div>
-        <button class="btn btn-accent btn-block start-btn" id="startBtn" type="button">
-          <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7" fill="currentColor" stroke="none"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-          <span data-i18n="startBtn">Start Video Chat</span>
-        </button>
-        <p class="home-note" id="homeOnlineNote"></p>
-        <button class="reset-link" id="resetAgeBtn" type="button" data-i18n="resetAge">Reset age confirmation</button>
+        <p class="preview-caption" data-i18n="privacyNote">This is exactly what the other person sees. Video goes straight from your device to theirs — we do not record calls or keep copies.</p>
       </div>
     </div>
   </section>
@@ -305,7 +444,7 @@
         <span class="preview-tag" data-i18n="youTag">You</span>
       </div>
       <div class="spinner" aria-hidden="true"></div>
-      <h2 data-i18n="searchingTitle">Finding someone for you…</h2>
+      <h2 data-i18n="searchingTitle">Finding someone…</h2>
       <p id="searchStatus" data-i18n="searchingLead">Looking for a person who wants to chat. This usually takes a few seconds.</p>
       <div class="search-actions">
         <button class="btn btn-ghost" id="cancelSearchBtn" type="button" data-i18n="cancel">Cancel</button>
@@ -331,7 +470,7 @@
           <div class="stage-overlay" id="connectingOverlay">
             <div class="spinner" aria-hidden="true"></div>
             <h2 data-i18n="connectingTitle">Connecting…</h2>
-            <p data-i18n="connectingLead">Setting up your video call. Please wait a moment.</p>
+            <p data-i18n="connectingLead">We found someone. Setting up the video call — give it a few seconds.</p>
           </div>
           <div class="stage-overlay" id="endedOverlay" hidden>
             <h2 id="endedTitle" data-i18n="disconnectedTitle">Stranger disconnected</h2>
@@ -377,23 +516,128 @@
   </section>
 </main>
 
-<footer data-i18n="footer">World Video Chat is for adults (18+) only. Be kind, follow the rules, and never share personal details with strangers.</footer>
+<div class="info" id="infoSections">
+  <section id="how">
+    <h2 data-i18n="howTitle">How it works</h2>
+    <p class="section-sub" data-i18n="howSub">No downloads and no account. If your browser has a camera, you are ready.</p>
+    <div class="steps">
+      <div class="step">
+        <span class="num">01</span>
+        <h3 data-i18n="step1Title">Confirm you are 18+</h3>
+        <p data-i18n="step1Text">Enter your date of birth once. It is checked on your device and never sent to us.</p>
+      </div>
+      <div class="step">
+        <span class="num">02</span>
+        <h3 data-i18n="step2Title">Set up your camera</h3>
+        <p data-i18n="step2Text">Allow camera and microphone, add a name if you want one, and pick who you would like to meet.</p>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <h3 data-i18n="step3Title">Press Start</h3>
+        <p data-i18n="step3Text">We pair you with someone at random. Talk, type in the chat box, press Next whenever you want a new person.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 data-i18n="faqTitle">Questions people ask</h2>
+    <p class="section-sub" data-i18n="faqSub">Short answers, no fine print. The full rules are under Safety and Terms below.</p>
+    <div class="faq">
+      <details>
+        <summary data-i18n="q1">Is it really free?</summary>
+        <p data-i18n="a1">Yes. There is no account, no subscription, and nothing to pay for. Open the page, confirm your age, and press Start.</p>
+      </details>
+      <details>
+        <summary data-i18n="q2">Who will I be paired with?</summary>
+        <p data-i18n="a2">Whoever else is waiting at that moment, from anywhere in the world. If you pick Boys or Girls, we only pair you with people who match — and who are also happy to meet you. Everyone is the fastest option.</p>
+      </details>
+      <details>
+        <summary data-i18n="q3">Are calls recorded?</summary>
+        <p data-i18n="a3">Not by us. Video and chat go directly between the two devices on the call, and we keep no copy. That said, the other person could always take a screenshot of their own screen — so never show or say anything you would not want saved.</p>
+      </details>
+      <details>
+        <summary data-i18n="q4">Why is nobody connecting?</summary>
+        <p data-i18n="a4">Two usual reasons. Either very few people are online right now — evenings are busier — or your network is blocking video calls, which some college and office Wi-Fi does. Try mobile data, and share the site with friends: more people online means faster matches for everyone.</p>
+      </details>
+      <details>
+        <summary data-i18n="q5">Someone behaved badly. What do I do?</summary>
+        <p data-i18n="a5">Press Report during the call and pick a reason. The call ends immediately and the report is saved with the details of that session. You never have to explain yourself to the other person — Next and Stop are always there too.</p>
+      </details>
+      <details>
+        <summary data-i18n="q6">Do I need a camera?</summary>
+        <p data-i18n="a6">It helps — this is a video chat, after all — but it is not compulsory. If your camera is blocked or missing, you can still join and use the text chat. Chrome on Android or a computer gives the smoothest calls.</p>
+      </details>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-in">
+    <div class="footer-brand">
+      <a class="brand" href="#" id="brandLink2" aria-label="World Video Chat — home">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="6" y="16" width="30" height="32" rx="6"/><path d="M36 27l20-11v32L36 37z"/></svg></span>
+        <span class="brand-name">World Video Chat<span class="age">18+</span></span>
+      </a>
+      <p data-i18n="footBlurb">Random video chat for adults. Meet someone new, talk for as long as it is fun, press Next when it is not.</p>
+    </div>
+    <div>
+      <h3 data-i18n="footSite">Site</h3>
+      <ul>
+        <li><a href="#how" data-i18n="navHow">How it works</a></li>
+        <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
+        <li><button type="button" data-info="about" data-i18n="footAbout">About</button></li>
+      </ul>
+    </div>
+    <div>
+      <h3 data-i18n="footLegal">Legal</h3>
+      <ul>
+        <li><button type="button" data-info="terms" data-i18n="footTerms">Terms of use</button></li>
+        <li><button type="button" data-info="privacy" data-i18n="footPrivacy">Privacy</button></li>
+        <li><button type="button" data-info="safety" data-i18n="navSafety">Safety</button></li>
+      </ul>
+    </div>
+    <div>
+      <h3 data-i18n="footHelp">Help</h3>
+      <ul>
+        <li><button type="button" data-info="contact" data-i18n="footContact">Contact</button></li>
+        <li><a href="#faq" data-i18n="footTrouble">Connection problems</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-in">
+      <span>© <span id="yearNow">2026</span> World Video Chat. <span data-i18n="rights">All rights reserved.</span></span>
+      <span data-i18n="footAge">Adults 18+ only. Be decent to strangers.</span>
+    </div>
+  </div>
+</footer>
 
 <!-- report modal -->
 <div class="modal-back" id="reportModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
     <h2 id="reportTitle" data-i18n="reportTitle">Report this person</h2>
-    <p data-i18n="reportLead">Choose a reason. The call will end right away.</p>
+    <p data-i18n="reportLead">Pick a reason. The call ends right away — you do not need to say anything to them.</p>
     <div id="reasonList">
       <label class="reason"><input type="radio" name="reason" value="nudity" /><span data-i18n="reasonNudity">Nudity / sexual content</span></label>
       <label class="reason"><input type="radio" name="reason" value="harassment" /><span data-i18n="reasonHarass">Harassment / abuse</span></label>
       <label class="reason"><input type="radio" name="reason" value="minor" /><span data-i18n="reasonMinor">Looks under 18</span></label>
       <label class="reason"><input type="radio" name="reason" value="spam" /><span data-i18n="reasonSpam">Spam / scam</span></label>
-      <label class="reason"><input type="radio" name="reason" value="other" checked /><span data-i18n="reasonOther">Other rule break</span></label>
+      <label class="reason"><input type="radio" name="reason" value="other" checked /><span data-i18n="reasonOther">Something else</span></label>
     </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" id="reportCancelBtn" type="button" data-i18n="cancel">Cancel</button>
       <button class="btn btn-danger" id="reportSubmitBtn" type="button" data-i18n="reportSubmit">Report &amp; end call</button>
+    </div>
+  </div>
+</div>
+
+<!-- info modal (About / Safety / Terms / Privacy / Contact) -->
+<div class="modal-back" id="infoModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <h2 id="infoTitle"></h2>
+    <p class="info-body" id="infoBody"></p>
+    <div class="modal-actions">
+      <button class="btn btn-accent" id="infoCloseBtn" type="button" data-i18n="closeBtn">Close</button>
     </div>
   </div>
 </div>
@@ -407,35 +651,35 @@ var I18N = {
 en:{
  tagline:"Meet people from around the world", waitingNow:"waiting now",
  adultsOnly:"Adults only", gateTitle:"This site is for adults (18+) only",
- gateLead:"World Video Chat connects you on live video with random people from around the world. Enter your date of birth to continue.",
- rulesTitle:"Rules — please read",
- rule1:"You must be 18 years or older to use this site.",
- rule2:"No nudity, sexual content, or illegal content of any kind.",
+ gateLead:"World Video Chat pairs you with a random person for a live video call. No account, no profile, nothing to install. It is for adults only, so first we need your date of birth.",
+ rulesTitle:"The rules, in short",
+ rule1:"You must be 18 or older. If you are not, close this page.",
+ rule2:"No nudity or sexual content. No illegal content of any kind.",
  rule3:"No harassment, hate speech, threats, or abuse.",
- rule4:"Do not record, screenshot, or share anyone without their permission.",
- rule5:"Never share personal details (address, phone, passwords, money) with strangers.",
- rule6:"If someone breaks the rules, tap Report — the call ends immediately.",
+ rule4:"Do not record or screenshot anyone without their permission.",
+ rule5:"Keep your personal details to yourself — address, phone number, passwords, money.",
+ rule6:"See someone breaking the rules? Hit Report. The call ends on the spot.",
  dobLabel:"Your date of birth",
- agreeText:"I am 18 years or older and I agree to follow the rules above.",
- enterBtn:"I am 18+ — Enter",
+ agreeText:"I am 18 or older, and I agree to follow the rules on this page.",
+ enterBtn:"I am 18+ — let me in",
  gateNeedDob:"Please enter your date of birth.",
  gateNeedAgree:"Please tick the box to agree to the rules.",
  gateUnder18:"Sorry — you must be 18 or older to use this site. You cannot enter.",
  gateBadDob:"That date of birth does not look right. Please check it.",
- camAsk:"Allow camera and microphone so people can see and hear you.",
+ camAsk:"Your camera preview will show here. Allow camera and microphone so the other person can see and hear you.",
  camAllow:"Allow camera & mic", youTag:"You",
- privacyNote:"Your video goes directly to the other person (peer-to-peer). Nothing is recorded or stored.",
+ privacyNote:"This is exactly what the other person sees. Video goes straight from your device to theirs — we do not record calls or keep copies.",
  homeTitle:"Talk to someone new, anywhere in the world",
- homeLead:"Tap Start and we will connect you with a random person on live video. Don't like the chat? Tap Next.",
+ homeLead:"Press Start and we will pair you with a random person for a live video call. Good chat? Stay as long as you like. Not feeling it? Press Next and meet someone else.",
  nameLabel:"Your name (optional)", namePh:"e.g. Rahul",
- iAmLabel:"I am", boy:"Boy", girl:"Girl", meetLabel:"I want to meet",
+ iAmLabel:"I am a", boy:"Boy", girl:"Girl", meetLabel:"Show me",
  everyone:"Everyone", boys:"Boys", girls:"Girls",
- startBtn:"Start Video Chat", resetAge:"Reset age confirmation",
- searchingTitle:"Finding someone for you…",
+ startBtn:"Start chatting", resetAge:"Not you? Reset age confirmation",
+ searchingTitle:"Finding someone…",
  searchingLead:"Looking for a person who wants to chat. This usually takes a few seconds.",
  searchSlow:"Still looking… nobody matching is online right now. Share this site with friends — the more people online, the faster you connect. You can keep waiting here.",
  cancel:"Cancel", keepWaiting:"Keep waiting",
- connectingTitle:"Connecting…", connectingLead:"Setting up your video call. Please wait a moment.",
+ connectingTitle:"Connecting…", connectingLead:"We found someone. Setting up the video call — give it a few seconds.",
  disconnectedTitle:"Stranger disconnected",
  disconnectedLead:"The other person left the chat. Find someone new?",
  failedTitle:"Connection failed",
@@ -444,12 +688,12 @@ en:{
  chatTitle:"Chat", chatPh:"Type a message…",
  mute:"Mute", unmute:"Unmute", camera:"Camera", camOff:"Camera off",
  next:"Next", report:"Report", stop:"Stop",
- reportTitle:"Report this person", reportLead:"Choose a reason. The call will end right away.",
+ reportTitle:"Report this person", reportLead:"Pick a reason. The call ends right away — you do not need to say anything to them.",
  reasonNudity:"Nudity / sexual content", reasonHarass:"Harassment / abuse",
- reasonMinor:"Looks under 18", reasonSpam:"Spam / scam", reasonOther:"Other rule break",
+ reasonMinor:"Looks under 18", reasonSpam:"Spam / scam", reasonOther:"Something else",
  reportSubmit:"Report & end call",
  footer:"World Video Chat is for adults (18+) only. Be kind, follow the rules, and never share personal details with strangers.",
- stranger:"Stranger", connectedMsg:"You are now chatting with a stranger. Say hi!",
+ stranger:"Stranger", connectedMsg:"You are talking to a stranger. Say hello.",
  youLeft:"You ended the chat.", reportedThanks:"Thank you — reported. The call has ended.",
  camDenied:"Camera/mic was blocked. Tap the lock or camera icon in your browser's address bar, allow Camera and Microphone for this site, then tap the button below. You can also start without a camera and use text chat.",
  camNone:"No camera was found on this device. You can still start and use text chat, or join from a phone with a camera.",
@@ -458,40 +702,96 @@ en:{
  needGender:"Please choose Boy or Girl first.",
  fbFail:"Could not connect to the matching service. Check your internet and try again.",
  searchingFor:function(w){return "Looking for "+w+"…";},
- wantEveryone:"anyone", wantBoys:"a boy", wantGirls:"a girl"
+ wantEveryone:"anyone", wantBoys:"a boy", wantGirls:"a girl",
+ navHow:"How it works",
+ navSafety:"Safety",
+ navFaq:"FAQ",
+ gateTitleA:"Video chat with strangers,",
+ gateTitleB:"from anywhere.",
+ gateCardTitle:"Confirm your age",
+ gateCardSub:"This takes five seconds and you will only be asked once on this device.",
+ gateNote:"Your date of birth is checked on this device only. It is not sent anywhere or stored.",
+ homeTitleA:"Say hello to",
+ homeTitleB:"someone new.",
+ metaFree:"Free",
+ metaNoSignup:"No sign-up",
+ howTitle:"How it works",
+ howSub:"No downloads and no account. If your browser has a camera, you are ready.",
+ step1Title:"Confirm you are 18+",
+ step1Text:"Enter your date of birth once. It is checked on your device and never sent to us.",
+ step2Title:"Set up your camera",
+ step2Text:"Allow camera and microphone, add a name if you want one, and pick who you would like to meet.",
+ step3Title:"Press Start",
+ step3Text:"We pair you with someone at random. Talk, type in the chat box, press Next whenever you want a new person.",
+ faqTitle:"Questions people ask",
+ faqSub:"Short answers, no fine print. The full rules are under Safety and Terms below.",
+ q1:"Is it really free?",
+ a1:"Yes. There is no account, no subscription, and nothing to pay for. Open the page, confirm your age, and press Start.",
+ q2:"Who will I be paired with?",
+ a2:"Whoever else is waiting at that moment, from anywhere in the world. If you pick Boys or Girls, we only pair you with people who match — and who are also happy to meet you. Everyone is the fastest option.",
+ q3:"Are calls recorded?",
+ a3:"Not by us. Video and chat go directly between the two devices on the call, and we keep no copy. That said, the other person could always take a screenshot of their own screen — so never show or say anything you would not want saved.",
+ q4:"Why is nobody connecting?",
+ a4:"Two usual reasons. Either very few people are online right now — evenings are busier — or your network is blocking video calls, which some college and office Wi-Fi does. Try mobile data, and share the site with friends: more people online means faster matches for everyone.",
+ q5:"Someone behaved badly. What do I do?",
+ a5:"Press Report during the call and pick a reason. The call ends immediately and the report is saved with the details of that session. You never have to explain yourself to the other person — Next and Stop are always there too.",
+ q6:"Do I need a camera?",
+ a6:"It helps — this is a video chat, after all — but it is not compulsory. If your camera is blocked or missing, you can still join and use the text chat. Chrome on Android or a computer gives the smoothest calls.",
+ footBlurb:"Random video chat for adults. Meet someone new, talk for as long as it is fun, press Next when it is not.",
+ footSite:"Site",
+ footAbout:"About",
+ footLegal:"Legal",
+ footTerms:"Terms of use",
+ footPrivacy:"Privacy",
+ footHelp:"Help",
+ footContact:"Contact",
+ footTrouble:"Connection problems",
+ rights:"All rights reserved.",
+ footAge:"Adults 18+ only. Be decent to strangers.",
+ closeBtn:"Close",
+ infoAboutTitle:"About World Video Chat",
+ infoAboutBody:"World Video Chat is a simple random video chat site for adults. There are no accounts and no profiles — you confirm you are 18+, press Start, and talk to whoever is waiting.\n\nIt is built to do one thing and do it plainly: pair two strangers for a live video call, with a text chat beside it and Next, Stop and Report always within reach.",
+ infoSafetyTitle:"Staying safe here",
+ infoSafetyBody:"Everyone here is a stranger, so treat it that way.\n\n• Never share your address, phone number, passwords, or money details.\n• Do not show anything on camera that you would not want screenshotted.\n• If someone is abusive, sexual, or looks under 18, press Report. The call ends immediately.\n• You can leave any chat at any time with Next or Stop. You owe nobody an explanation.\n\nThis site is strictly 18+. Nudity, sexual content, harassment and illegal content are against the rules.",
+ infoTermsTitle:"Terms of use",
+ infoTermsBody:"By using World Video Chat you agree to the following.\n\n1. You are 18 years of age or older.\n2. You will not show nudity or sexual content, or anything illegal.\n3. You will not harass, threaten, or abuse other users.\n4. You will not record or screenshot other users without their permission.\n5. You are responsible for what you say and show on your own camera.\n\nChats are between you and the other person. We do not monitor or record calls, and we are not responsible for what other users say or do. Reports are saved and may be used to restrict access to the site.",
+ infoPrivacyTitle:"Privacy",
+ infoPrivacyBody:"The short version: we collect as little as possible.\n\n• Your date of birth is checked on your device only. It is never sent to us or stored. We only remember, on your device, that you confirmed your age.\n• While you wait for a match, your name (if you gave one), your Boy/Girl choice and who you want to meet are held in the matching queue so we can pair you. The entry is removed when you connect or leave.\n• Video, audio and chat messages travel directly between the two devices on a call. We do not record or store them. As with any peer-to-peer call, the other device can see your network address.\n• If you report someone, the report — reason, names used, and the time — is saved so the session can be looked into.\n• Your language and name preferences are kept on your device so you do not have to set them every visit.",
+ infoContactTitle:"Contact",
+ infoContactBody:"The fastest way to deal with a problem in a call is the Report button — it ends the call at once and saves the details of that session.\n\nFor connection trouble, check the FAQ on this page first: most failed calls are a quiet hour or a Wi-Fi network that blocks video. Mobile data usually fixes the second one."
 },
 hi:{
  tagline:"Duniya bhar ke logon se milo", waitingNow:"abhi wait kar rahe hain",
  adultsOnly:"Sirf adults ke liye", gateTitle:"Ye site sirf adults (18+) ke liye hai",
- gateLead:"World Video Chat aapko duniya bhar ke random logon se live video par jodta hai. Aage badhne ke liye apni date of birth daalein.",
- rulesTitle:"Rules — dhyaan se padhein",
- rule1:"Is site ko use karne ke liye aapki umar 18 saal ya usse zyada honi chahiye.",
- rule2:"Nudity, sexual content, ya koi bhi illegal content bilkul mana hai.",
+ gateLead:"World Video Chat aapko ek random vyakti se live video call par jodta hai. Koi account nahi, koi profile nahi, kuch install nahi karna. Ye sirf adults ke liye hai, isliye pehle aapki date of birth chahiye.",
+ rulesTitle:"Rules, short mein",
+ rule1:"Aapki umar 18 ya usse zyada honi chahiye. Agar nahi hai, to ye page band kar dein.",
+ rule2:"Nudity ya sexual content mana hai. Koi bhi illegal content bhi mana hai.",
  rule3:"Harassment, nafrat bhari baatein, dhamki ya gaali-galauj mana hai.",
- rule4:"Kisi ko bina uski permission ke record, screenshot ya share na karein.",
- rule5:"Apni personal jaankari (address, phone, password, paisa) ajnabiyon ko kabhi na dein.",
- rule6:"Agar koi rules tode, to Report dabayein — call turant khatam ho jayegi.",
+ rule4:"Kisi ko bina uski permission ke record ya screenshot na karein.",
+ rule5:"Apni personal jaankari apne paas rakhein — address, phone number, password, paisa.",
+ rule6:"Koi rules tode to Report dabayein. Call wahin khatam ho jayegi.",
  dobLabel:"Aapki date of birth",
- agreeText:"Meri umar 18 saal ya usse zyada hai aur main upar wale rules manne ke liye sahmat hoon.",
- enterBtn:"Main 18+ hoon — Enter karein",
+ agreeText:"Meri umar 18 ya usse zyada hai aur main is page par diye rules manne ke liye sahmat hoon.",
+ enterBtn:"Main 18+ hoon — andar jaane dein",
  gateNeedDob:"Kripya apni date of birth daalein.",
  gateNeedAgree:"Rules manne ke liye box par tick karein.",
  gateUnder18:"Maaf kijiye — is site ke liye umar 18 ya usse zyada honi chahiye. Aap enter nahi kar sakte.",
  gateBadDob:"Ye date of birth sahi nahi lag rahi. Dobara check karein.",
- camAsk:"Camera aur microphone allow karein taaki log aapko dekh aur sun sakein.",
+ camAsk:"Aapka camera preview yahan dikhega. Camera aur microphone allow karein taaki dusra vyakti aapko dekh aur sun sake.",
  camAllow:"Camera & mic allow karein", youTag:"Aap",
- privacyNote:"Aapka video seedha dusre vyakti ko jata hai (peer-to-peer). Kuch bhi record ya store nahi hota.",
+ privacyNote:"Dusra vyakti bilkul yahi dekhta hai. Video seedha aapke device se unke device par jata hai — hum calls record nahi karte aur koi copy nahi rakhte.",
  homeTitle:"Duniya mein kahin bhi, kisi naye insaan se baat karo",
- homeLead:"Start dabao aur hum aapko ek random vyakti se live video par jod denge. Chat pasand na aaye? Next dabao.",
+ homeLead:"Start dabao aur hum aapko ek random vyakti se live video call par jod denge. Baat achhi lage to jitni der chaho ruko. Na lage to Next dabao aur kisi aur se milo.",
  nameLabel:"Aapka naam (optional)", namePh:"jaise Rahul",
- iAmLabel:"Main hoon", boy:"Boy (Ladka)", girl:"Girl (Ladki)", meetLabel:"Main milna chahta/chahti hoon",
+ iAmLabel:"Main hoon ek", boy:"Boy (Ladka)", girl:"Girl (Ladki)", meetLabel:"Mujhe dikhao",
  everyone:"Everyone (Sab)", boys:"Boys", girls:"Girls",
- startBtn:"Video Chat Start Karo", resetAge:"Age confirmation reset karo",
- searchingTitle:"Aapke liye kisi ko dhoondh rahe hain…",
+ startBtn:"Chat shuru karo", resetAge:"Aap nahi hain? Age confirmation reset karo",
+ searchingTitle:"Kisi ko dhoondh rahe hain…",
  searchingLead:"Chat karne wale vyakti ko dhoondh rahe hain. Aam taur par kuch hi seconds lagte hain.",
  searchSlow:"Abhi bhi dhoondh rahe hain… is samay matching koi online nahi hai. Is site ko doston ke saath share karo — jitne zyada log online, utni jaldi connection. Aap yahan wait kar sakte hain.",
  cancel:"Cancel", keepWaiting:"Wait karte raho",
- connectingTitle:"Connect ho raha hai…", connectingLead:"Aapki video call set ho rahi hai. Ek pal rukein.",
+ connectingTitle:"Connect ho raha hai…", connectingLead:"Koi mil gaya hai. Video call set ho rahi hai — kuch seconds rukein.",
  disconnectedTitle:"Stranger disconnect ho gaya",
  disconnectedLead:"Dusra vyakti chat chhod gaya. Kisi naye ko dhoondhein?",
  failedTitle:"Connection fail ho gaya",
@@ -500,12 +800,12 @@ hi:{
  chatTitle:"Chat", chatPh:"Message likho…",
  mute:"Mute", unmute:"Unmute", camera:"Camera", camOff:"Camera band hai",
  next:"Next", report:"Report", stop:"Stop",
- reportTitle:"Is vyakti ko report karo", reportLead:"Ek reason chuno. Call turant khatam ho jayegi.",
+ reportTitle:"Is vyakti ko report karo", reportLead:"Ek reason chuno. Call turant khatam ho jayegi — unse kuch kehne ki zaroorat nahi.",
  reasonNudity:"Nudity / sexual content", reasonHarass:"Harassment / abuse",
- reasonMinor:"18 se kam umar lagta hai", reasonSpam:"Spam / scam", reasonOther:"Koi aur rule toda",
+ reasonMinor:"18 se kam umar lagta hai", reasonSpam:"Spam / scam", reasonOther:"Kuch aur",
  reportSubmit:"Report karo & call khatam",
  footer:"World Video Chat sirf adults (18+) ke liye hai. Achhe se baat karo, rules mano, aur apni personal jaankari ajnabiyon ko kabhi mat do.",
- stranger:"Stranger (Ajnabi)", connectedMsg:"Ab aap ek stranger se chat kar rahe hain. Hi bolo!",
+ stranger:"Stranger (Ajnabi)", connectedMsg:"Ab aap ek stranger se baat kar rahe hain. Hello bolo.",
  youLeft:"Aapne chat khatam kar di.", reportedThanks:"Dhanyavaad — report ho gaya. Call khatam ho gayi hai.",
  camDenied:"Camera/mic block ho gaya. Browser ke address bar mein lock ya camera icon par tap karke is site ke liye Camera aur Microphone allow karo, phir neeche wala button dabao. Aap bina camera ke bhi start karke text chat kar sakte hain.",
  camNone:"Is device par camera nahi mila. Aap phir bhi start karke text chat kar sakte hain, ya camera wale phone se join karein.",
@@ -514,7 +814,63 @@ hi:{
  needGender:"Pehle Boy ya Girl chuno.",
  fbFail:"Matching service se connect nahi ho paya. Internet check karke dobara try karo.",
  searchingFor:function(w){return w+" ko dhoondh rahe hain…";},
- wantEveryone:"kisi ko bhi", wantBoys:"ek boy", wantGirls:"ek girl"
+ wantEveryone:"kisi ko bhi", wantBoys:"ek boy", wantGirls:"ek girl",
+ navHow:"Kaise kaam karta hai",
+ navSafety:"Safety",
+ navFaq:"Sawaal-jawaab",
+ gateTitleA:"Ajnabiyon se video chat,",
+ gateTitleB:"kahin se bhi.",
+ gateCardTitle:"Apni umar confirm karein",
+ gateCardSub:"Isme paanch second lagte hain aur is device par sirf ek baar poochha jayega.",
+ gateNote:"Aapki date of birth sirf is device par check hoti hai. Ye kahin bheji ya store nahi ki jati.",
+ homeTitleA:"Kisi naye insaan ko",
+ homeTitleB:"hello bolo.",
+ metaFree:"Bilkul free",
+ metaNoSignup:"Sign-up nahi chahiye",
+ howTitle:"Kaise kaam karta hai",
+ howSub:"Na download, na account. Browser mein camera hai to aap taiyaar hain.",
+ step1Title:"Confirm karo ki aap 18+ hain",
+ step1Text:"Apni date of birth ek baar daalo. Ye aapke device par hi check hoti hai, hum tak kabhi nahi aati.",
+ step2Title:"Camera set karo",
+ step2Text:"Camera aur microphone allow karo, chaaho to naam likho, aur chuno ki kisse milna hai.",
+ step3Title:"Start dabao",
+ step3Text:"Hum aapko kisi random vyakti se jod denge. Baat karo, chat box mein likho, naya vyakti chahiye to Next dabao.",
+ faqTitle:"Log aksar ye poochhte hain",
+ faqSub:"Chhote jawaab, koi fine print nahi. Poore rules neeche Safety aur Terms mein hain.",
+ q1:"Kya ye sach mein free hai?",
+ a1:"Haan. Koi account nahi, koi subscription nahi, kuch kharidna nahi hai. Page kholo, umar confirm karo, Start dabao.",
+ q2:"Mujhe kisse joda jayega?",
+ a2:"Us samay jo bhi wait kar raha hoga, duniya mein kahin se bhi. Boys ya Girls chuno to sirf unhi se jodenge jo match karein — aur jo aapse milne ke liye bhi taiyaar hon. Everyone sabse tez option hai.",
+ q3:"Kya calls record hoti hain?",
+ a3:"Hum record nahi karte. Video aur chat seedha dono devices ke beech jate hain aur hum koi copy nahi rakhte. Haan, dusra vyakti apni screen ka screenshot le sakta hai — isliye camera par wahi dikhao jo save ho jaye to bhi dikkat na ho.",
+ q4:"Koi connect kyun nahi ho raha?",
+ a4:"Aam taur par do wajah hoti hain. Ya to is samay bahut kam log online hain — shaam ko zyada hote hain — ya aapka network video call block kar raha hai, jaise kuch college aur office Wi-Fi karte hain. Mobile data try karo, aur site doston ke saath share karo: zyada log online matlab sabke liye tez match.",
+ q5:"Kisi ne badtameezi ki. Kya karun?",
+ a5:"Call ke dauraan Report dabao aur ek reason chuno. Call turant khatam ho jayegi aur report us session ki details ke saath save ho jayegi. Dusre vyakti ko kuch samjhane ki zaroorat nahi — Next aur Stop hamesha maujood hain.",
+ q6:"Kya camera zaroori hai?",
+ a6:"Hona achha hai — aakhir ye video chat hai — par zaroori nahi. Camera block ho ya na ho, aap phir bhi join karke text chat kar sakte hain. Android par Chrome ya computer par sabse smooth call hoti hai.",
+ footBlurb:"Adults ke liye random video chat. Kisi naye se milo, jab tak maza aaye baat karo, na aaye to Next dabao.",
+ footSite:"Site",
+ footAbout:"About",
+ footLegal:"Legal",
+ footTerms:"Terms of use",
+ footPrivacy:"Privacy",
+ footHelp:"Madad",
+ footContact:"Contact",
+ footTrouble:"Connection ki dikkat",
+ rights:"Sab adhikaar surakshit hain.",
+ footAge:"Sirf adults 18+. Ajnabiyon se achhe se baat karo.",
+ closeBtn:"Band karo",
+ infoAboutTitle:"World Video Chat ke baare mein",
+ infoAboutBody:"World Video Chat adults ke liye ek simple random video chat site hai. Yahan account ya profile nahi banta — aap 18+ confirm karte hain, Start dabate hain, aur jo wait kar raha hai usse baat karte hain.\n\nYe ek hi kaam ke liye bani hai: do ajnabiyon ko live video call par jodna, saath mein text chat, aur Next, Stop aur Report hamesha haath ke paas.",
+ infoSafetyTitle:"Yahan surakshit kaise rahein",
+ infoSafetyBody:"Yahan har koi ajnabi hai, isliye waisa hi bartav rakhein.\n\n• Apna address, phone number, password ya paise ki jaankari kabhi na dein.\n• Camera par wahi dikhayein jiska screenshot ban jaye to bhi dikkat na ho.\n• Koi abusive ya sexual behave kare, ya 18 se kam lage, to Report dabayein. Call turant khatam ho jayegi.\n• Next ya Stop se aap kabhi bhi chat chhod sakte hain. Kisi ko safai dene ki zaroorat nahi.\n\nYe site sakhti se 18+ hai. Nudity, sexual content, harassment aur illegal content rules ke khilaf hai.",
+ infoTermsTitle:"Terms of use",
+ infoTermsBody:"World Video Chat use karke aap in baaton se sahmat hote hain.\n\n1. Aapki umar 18 saal ya usse zyada hai.\n2. Aap nudity, sexual content, ya kuch bhi illegal nahi dikhayenge.\n3. Aap dusre users ko harass, dhamki ya gaali nahi denge.\n4. Aap bina permission kisi ko record ya screenshot nahi karenge.\n5. Apne camera par jo kehte aur dikhate hain, uski zimmedari aapki hai.\n\nChat aapke aur dusre vyakti ke beech hoti hai. Hum calls monitor ya record nahi karte, aur dusre users jo kehte ya karte hain uske zimmedar hum nahi hain. Reports save hoti hain aur site tak pahunch rokne mein istemal ho sakti hain.",
+ infoPrivacyTitle:"Privacy",
+ infoPrivacyBody:"Short mein: hum jitna kam ho sake utna data lete hain.\n\n• Aapki date of birth sirf aapke device par check hoti hai. Ye hum tak kabhi nahi aati aur store nahi hoti. Hum sirf aapke device par ye yaad rakhte hain ki aapne umar confirm ki thi.\n• Jab aap match ka wait karte hain, aapka naam (agar diya ho), Boy/Girl choice aur kisse milna hai — ye matching queue mein rehta hai taaki hum aapko jod sakein. Connect hone ya chhodne par ye entry hat jati hai.\n• Video, audio aur chat messages seedha dono devices ke beech jate hain. Hum inhe record ya store nahi karte. Har peer-to-peer call ki tarah, dusra device aapka network address dekh sakta hai.\n• Agar aap kisi ko report karte hain, to report — reason, istemal hue naam aur samay — save hoti hai taaki session ki jaanch ho sake.\n• Aapki language aur naam ki pasand aapke device par rehti hai taaki har baar set na karna pade.",
+ infoContactTitle:"Contact",
+ infoContactBody:"Call mein koi dikkat ho to sabse tez tareeka Report button hai — ye call turant khatam kar deta hai aur us session ki details save kar leta hai.\n\nConnection ki dikkat ke liye pehle is page ka FAQ dekhein: zyadatar fail calls ki wajah ya to shaant samay hota hai ya video block karne wala Wi-Fi. Dusri wajah ka ilaaj aam taur par mobile data hai."
 }};
 var lang = "en";
 try{ lang = localStorage.getItem("wvc_lang") || "en"; }catch(e){}
@@ -530,6 +886,7 @@ function applyLang(){
   $("langEn").classList.toggle("active",lang==="en");
   $("langHi").classList.toggle("active",lang==="hi");
   updateOnlineNote(); updateMuteLabel();
+  if(typeof refreshInfo==="function") refreshInfo();
 }
 $("langEn").addEventListener("click",function(){ setLang("en"); });
 $("langHi").addEventListener("click",function(){ setLang("hi"); });
@@ -1034,6 +1391,39 @@ document.addEventListener("visibilitychange",function(){
     db && db.collection("vc_queue").doc(myId).update({ts:Date.now()}).catch(function(){});
   }
 });
+
+
+/* ================= info modal / footer ================= */
+var currentInfo=null;
+var INFO_KEYS={about:["infoAboutTitle","infoAboutBody"],safety:["infoSafetyTitle","infoSafetyBody"],
+  terms:["infoTermsTitle","infoTermsBody"],privacy:["infoPrivacyTitle","infoPrivacyBody"],
+  contact:["infoContactTitle","infoContactBody"]};
+function refreshInfo(){
+  if(!currentInfo) return;
+  var keys=INFO_KEYS[currentInfo]; if(!keys) return;
+  $("infoTitle").textContent=t(keys[0]);
+  $("infoBody").textContent=t(keys[1]);
+}
+function openInfo(name){
+  if(!INFO_KEYS[name]) return;
+  currentInfo=name; refreshInfo();
+  $("infoModal").hidden=false;
+}
+function closeInfo(){ currentInfo=null; $("infoModal").hidden=true; }
+document.querySelectorAll("[data-info]").forEach(function(b){
+  b.addEventListener("click",function(){ openInfo(b.getAttribute("data-info")); });
+});
+$("infoCloseBtn").addEventListener("click",closeInfo);
+$("infoModal").addEventListener("click",function(e){ if(e.target===$("infoModal")) closeInfo(); });
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){ closeInfo(); $("reportModal").hidden=true; }
+});
+["brandLink","brandLink2"].forEach(function(id){
+  var el=$(id); if(el) el.addEventListener("click",function(e){
+    e.preventDefault(); window.scrollTo({top:0,behavior:"smooth"});
+  });
+});
+$("yearNow").textContent=new Date().getFullYear();
 
 /* ================= boot ================= */
 applyLang();
